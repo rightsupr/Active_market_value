@@ -1,0 +1,9 @@
+'use client';
+import {useEffect,useState} from 'react';
+type Dashboard = any;
+const api = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1';
+export default function Home(){
+ const [scope,setScope]=useState('market'); const [data,setData]=useState<Dashboard|null>(null);
+ useEffect(()=>{fetch(`${api}/dashboard/${scope}`).then(r=>r.json()).then(setData).catch(()=>setData(null));},[scope]);
+ return <main className="wrap"><div className="top"><h1>活跃市值趋势检测平台</h1><div className="tabs"><button className={scope==='market'?'active':''} onClick={()=>setScope('market')}>大盘</button><button className={scope==='ai'?'active':''} onClick={()=>setScope('ai')}>AI 板块</button></div></div>
+ <p className="risk">研究工具，不输出买入/卖出指令，不承诺预测收益。</p>{!data?<p>加载中或 API 不可用。</p>:<><section className="grid"><div className="card"><h2>{data.scope.name}</h2><div className="metric">{data.status.label}</div><p>置信度：{(data.status.confidence*100).toFixed(0)}% / 分数：{data.status.score}</p><p>日期：{data.scope.trade_date} / 参数版本：rules-v1.0</p></div><div className="card"><h2>活跃市值 AMV-V1</h2><div className="metric">{data.activity.value.toFixed(2)} 亿元</div><p>单日变化：{data.activity.day_change_pct.toFixed(2)}%，阈值：{data.activity.event_threshold_pct}%</p></div><div className="card"><h2>趋势位置</h2><p>收盘：{data.trend.close.toFixed(2)}</p><p>MA60：{data.trend.ma60.toFixed(2)} / 乖离：{data.trend.deviation_pct.toFixed(2)}%</p></div><div className="card"><h2>MACD</h2><p>DIF {data.macd.dif.toFixed(2)} / DEA {data.macd.dea.toFixed(2)}</p><p>状态：{data.macd.state}</p></div></section><section className="card reason"><h2>结论依据</h2><ul>{data.reasons.map((r:string)=><li key={r}>{r}</li>)}</ul></section><section className="card"><h2>数据质量</h2><p>Provider：{data.data_quality.provider} / Score：{data.data_quality.score}</p><p>{data.risk_notice}</p></section></>}</main>}

@@ -1,0 +1,7 @@
+ai_concepts:
+  ai_overall: {aliases: ["人工智能", "AI", "大模型", "AIGC"]}
+  semiconductor: {aliases: ["半导体", "芯片概念", "AI芯片"]}
+  storage: {aliases: ["存储芯片", "存储器"]}
+  cpo: {aliases: ["CPO概念", "光模块", "共封装光学"]}
+  compute: {aliases: ["算力", "算力租赁", "AI服务器", "数据中心", "液冷服务器"]}
+  software: {aliases: ["大模型", "AIGC", "多模态AI", "AI应用"]}
