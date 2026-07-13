@@ -1,0 +1,30 @@
+timezone: Asia/Shanghai
+market:
+  default_benchmark: "000001.SH"
+  exchanges: ["SSE", "SZSE"]
+  include_bse: false
+  include_st: true
+active_market_value:
+  default_model: {market: "v1", ai: "v1"}
+  smoothing_n: 10
+  smoothing_m: 1
+  event_threshold_pct: 4.3
+  event_threshold_mode: "fixed_and_percentile"
+  percentile_window: 120
+  percentile_threshold: 0.90
+trend:
+  ma_short: 20
+  ma_long: 60
+  slope_window: 10
+  flat_abs_max: 0.00015
+  excessive_deviation_quantile: 0.95
+macd: {fast: 12, slow: 26, signal: 9}
+backtest: {horizons: [1, 3, 5, 10, 20, 30, 60], execution: "next_open"}
+ai:
+  benchmark_mode: "custom_float_cap"
+  membership_snapshot_frequency: "weekly"
+  concept_alias_file: "config/ai_concepts.yaml"
+quality:
+  exchange_amount_warning_ratio: 0.02
+  exchange_amount_error_ratio: 0.05
+  minimum_ai_coverage_ratio: 0.95
